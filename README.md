@@ -10,7 +10,7 @@ firebase-tools: v15.3.1
 2. Go to `./dataconnect/example/mutations.gql`, run `TransactionTestPopulated`
 3. Request hangs indefinitely
 
-<img src="./images/15_2_1-hang.png" />
+<img src="./images/15_3_1-hang.png" />
 
 ## Notes
 

@@ -1,0 +1,6 @@
+query ListEverything @auth(level: PUBLIC) {
+    tests {
+        id
+        message
+    }
+}

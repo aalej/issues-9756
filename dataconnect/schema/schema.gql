@@ -1,0 +1,4 @@
+type Test @table(name: "test_tests") {
+  id: Int64!
+  message: String
+}

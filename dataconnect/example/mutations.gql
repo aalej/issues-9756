@@ -1,0 +1,50 @@
+mutation TransactionTestPopulated(
+  $id: Int64 = 0
+  $message: String = "populated test message"
+  $updateMessage: String =  "populated test message update"
+) @transaction @auth(level: PUBLIC) {
+  query
+    @redact
+    @check(
+      expr: "response.query.existingTest == null"
+      message: "Test record already exists!"
+    ) {
+    existingTest: test(first: { where: { id: { eq: $id } } }) {
+      id
+      message
+    }
+  }
+
+  insert: test_insert(data: { id: $id, message: $message })
+
+  update: test_update(
+    first: { where: { id: { eq_expr: "response.insert.id" } } }
+    data: { message: $updateMessage }
+  )
+}
+
+
+mutation TransactionTest(
+  $id: Int64!
+  $message: String!
+  $updateMessage: String!
+) @transaction @auth(level: PUBLIC) {
+  query
+    @redact
+    @check(
+      expr: "response.query.existingTest == null"
+      message: "Test record already exists!"
+    ) {
+    existingTest: test(first: { where: { id: { eq: $id } } }) {
+      id
+      message
+    }
+  }
+
+  insert: test_insert(data: { id: $id, message: $message })
+
+  update: test_update(
+    first: { where: { id: { eq_expr: "response.insert.id" } } }
+    data: { message: $updateMessage }
+  )
+}
